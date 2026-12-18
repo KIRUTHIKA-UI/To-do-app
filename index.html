@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6258d9"><title>TaskFlow | Task Management</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <section id="authView" class="auth-wrap">
+    <div class="auth-card">
+      <div class="brand-mark">T</div><p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+      <h1 id="authTitle">Welcome back</h1><p class="muted" id="authSubtitle">Sign in to manage your day.</p>
+      <form id="authForm">
+        <label id="nameLabel" class="hidden">Full name<input id="name" minlength="2" autocomplete="name"></label>
+        <label>Email address<input id="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+        <label>Password<input id="password" type="password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters"></label>
+        <button class="primary full" id="authSubmit">Sign in</button>
+      </form>
+      <p class="switch-auth"><span id="switchText">New to TaskFlow?</span> <button type="button" class="link-btn" id="switchAuth">Create an account</button></p>
+      <p id="authMessage" class="message" role="alert"></p>
+    </div>
+  </section>
+
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar">
+      <a class="logo" href="#"><span class="logo-icon">T</span> TaskFlow</a>
+      <p class="nav-caption">WORKSPACE</p>
+      <button class="nav-item active" data-filter="All"><span>▦</span> Overview</button>
+      <button class="nav-item" data-filter="Pending"><span>◷</span> Pending</button>
+      <button class="nav-item" data-filter="In Progress"><span>↗</span> In Progress</button>
+      <button class="nav-item" data-filter="Completed"><span>✓</span> Completed</button>
+      <div class="sidebar-bottom"><div class="avatar" id="avatar">U</div><div class="user-meta"><strong id="sideName">User</strong><small>Personal workspace</small></div><button id="logout" class="logout" title="Sign out">↪</button></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar"><div><p class="eyebrow">TASK MANAGEMENT</p><h1>Good to see you, <span id="welcomeName">there</span>.</h1><p class="muted">A little progress each day adds up.</p></div><button class="primary" id="addTaskBtn">＋ New task</button></header>
+      <section class="stat-grid">
+        <article class="stat-card"><div class="stat-top"><span>Total tasks</span><span class="stat-icon purple">▤</span></div><strong id="totalCount">0</strong><small>Across your workspace</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Pending</span><span class="stat-icon amber">◷</span></div><strong id="pendingCount">0</strong><small>Waiting to be started</small></article>
+        <article class="stat-card"><div class="stat-top"><span>In progress</span><span class="stat-icon blue">↗</span></div><strong id="progressCount">0</strong><small>Currently working on</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Completed</span><span class="stat-icon green">✓</span></div><strong id="completedCount">0</strong><small>Tasks finished</small></article>
+      </section>
+      <section class="tasks-panel">
+        <div class="panel-heading"><div><p class="eyebrow">YOUR WORK</p><h2 id="listTitle">All tasks</h2></div><div class="toolbar"><input id="searchInput" type="search" placeholder="Search tasks…" aria-label="Search tasks"><select id="sortSelect" aria-label="Sort tasks"><option value="newest">Newest first</option><option value="due">Due date</option><option value="priority">Priority</option></select></div></div>
+        <div id="taskList" class="task-list"></div>
+      </section>
+      <footer>TaskFlow <span>•</span> Stay focused. Get things done.</footer>
+    </main>
+  </div>
+
+  <div id="taskDialog" class="dialog hidden" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+    <form id="taskForm" class="dialog-card">
+      <div class="dialog-heading"><div><p class="eyebrow">TASK DETAILS</p><h2 id="dialogTitle">Create a task</h2></div><button type="button" id="closeDialog" class="icon-btn" aria-label="Close">×</button></div>
+      <label>Task title<input id="taskTitle" maxlength="200" required placeholder="e.g. Finish project documentation"></label>
+      <label>Description<textarea id="taskDescription" rows="3" maxlength="2000" placeholder="Add a few details…"></textarea></label>
+      <div class="form-row"><label>Priority<select id="taskPriority"><option>Low</option><option selected>Medium</option><option>High</option></select></label><label>Status<select id="taskStatus"><option>Pending</option><option>In Progress</option><option>Completed</option></select></label></div>
+      <label>Due date<input id="taskDate" type="date"></label>
+      <p id="taskMessage" class="message" role="alert"></p>
+      <div class="dialog-actions"><button type="button" class="secondary" id="cancelDialog">Cancel</button><button class="primary" type="submit">Save task</button></div>
+    </form>
+  </div>
+  <script src="/assets/app.js"></script>
+</body></html>
