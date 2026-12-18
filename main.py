@@ -103,8 +103,9 @@ def delete_task(task_id: int, db: Session = Depends(get_db), user: User = Depend
     db.commit()
     return {"message": "Task deleted successfully."}
 
-FRONTEND = os.path.join(os.path.dirname(__file__), "..", "frontend")
-app.mount("/assets", StaticFiles(directory=os.path.join(FRONTEND, "assets")), name="assets")
+FRONTEND = os.path.dirname(os.path.abspath(__file__))
+
+app.mount("/assets", StaticFiles(directory=FRONTEND), name="assets")
 
 @app.get("/")
 def home():
